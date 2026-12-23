@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Navidad ❤️ – Vivian & Juanes</title>
+
+  <!-- Tipografías elegantes y románticas de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Canvas de nieve y partículas brillantes (rendimiento optimizado) -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Contenedor para corazones flotantes dinámicos -->
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <!-- Guirnalda de luces navideñas fija en la parte superior -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Control de música de fondo (opcional) -->
+  <audio id="bg-music" loop>
+    <!-- Coloca tu canción en assets/music/navidad.mp3 o cambia el nombre aquí -->
+    <source src="assets/music/navidad.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="music-toggle" class="music-btn" title="Activar / pausar música" aria-label="Control de música">
+    <span id="music-icon">🎵</span>
+  </button>
+
+  <!-- =========================================================
+       2. PORTADA PRINCIPAL
+  ========================================================== -->
+  <header id="hero" class="hero">
+    <div class="hero-content">
+      <p class="hero-names">Vivian &amp; Juanes</p>
+
+      <!-- Árbol de Navidad animado en SVG -->
+      <div class="christmas-tree-wrap" aria-hidden="true">
+        <svg class="christmas-tree" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tronco -->
+          <rect x="86" y="185" width="28" height="32" rx="4" fill="#5c3a21" />
+          <!-- Capas del árbol -->
+          <polygon points="100,25 45,95 155,95" fill="#14532d" />
+          <polygon points="100,60 32,140 168,140" fill="#166534" />
+          <polygon points="100,100 18,190 182,190" fill="#15803d" />
+          <!-- Estrella brillante -->
+          <polygon class="tree-star" points="100,4 106,18 121,18 109,27 113,41 100,32 87,41 91,27 79,18 94,18" fill="#facc15" />
+          <!-- Esferas y luces parpadeantes -->
+          <circle class="ornament o1" cx="100" cy="65" r="4.5" fill="#fb7185" />
+          <circle class="ornament o2" cx="76" cy="88" r="4" fill="#fde047" />
+          <circle class="ornament o3" cx="124" cy="88" r="4.5" fill="#f43f5e" />
+          <circle class="ornament o4" cx="65" cy="128" r="5" fill="#fef08a" />
+          <circle class="ornament o5" cx="102" cy="122" r="4.5" fill="#fda4af" />
+          <circle class="ornament o6" cx="135" cy="130" r="5" fill="#facc15" />
+          <circle class="ornament o7" cx="50" cy="175" r="5.5" fill="#f43f5e" />
+          <circle class="ornament o8" cx="85" cy="168" r="5" fill="#fde047" />
+          <circle class="ornament o9" cx="120" cy="176" r="5.5" fill="#fda4af" />
+          <circle class="ornament o10" cx="152" cy="172" r="4.5" fill="#fef08a" />
+        </svg>
+      </div>
+
+      <h1 class="hero-title">Feliz Navidad, mi reina hermosa <span class="heart-beat">❤️</span></h1>
+      <p class="hero-subtitle">Esta Navidad mi regalo favorito sigue siendo tenerte en mi vida</p>
+
+      <button id="start-btn" class="btn-primary">
+        Tengo una sorpresa para ti 🎁
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenido principal (se revela con transición al pulsar el botón) -->
+  <main id="main-content" class="main-content">
+
+    <!-- Contador de tiempo juntos -->
+    <section class="section counter-section reveal">
+      <div class="container">
+        <h2 class="section-title">El tiempo más bonito de mi vida</h2>
+        <p class="section-desc">Cada segundo a tu lado vale oro</p>
+        <div class="counter-grid" id="love-counter">
+          <div class="counter-box"><span id="days">0</span><small>Días</small></div>
+          <div class="counter-box"><span id="hours">00</span><small>Horas</small></div>
+          <div class="counter-box"><span id="minutes">00</span><small>Minutos</small></div>
+          <div class="counter-box"><span id="seconds">00</span><small>Segundos</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. NUESTRA HISTORIA (Galería / Línea de tiempo)
+         Para agregar fotos: guarda tus imágenes en assets/images/
+         y edita el array `galleryPhotos` en js/script.js
+    ========================================================== -->
+    <section id="historia" class="section reveal">
+      <div class="container">
+        <h2 class="section-title">Un poquito de nuestra historia</h2>
+        <p class="section-desc">Haz clic en cualquier fotografía para verla en grande</p>
+
+        <div id="gallery-timeline" class="timeline-gallery">
+          <!-- Se genera dinámicamente desde js/script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. NUESTROS RECUERDOS (Tarjetas interactivas)
+         Editable en js/script.js (`memoryCards`)
+    ========================================================== -->
+    <section id="recuerdos" class="section section-alt reveal">
+      <div class="container">
+        <h2 class="section-title">Nuestros recuerdos</h2>
+        <p class="section-desc">Pequeños instantes que guardo para siempre en mi corazón</p>
+
+        <div id="memories-grid" class="memories-grid">
+          <!-- Se genera dinámicamente desde js/script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. UNA CARTA PARA VIVIAN (Sobre interactivo)
+    ========================================================== -->
+    <section id="carta" class="section reveal">
+      <div class="container">
+        <h2 class="section-title">Una carta para ti</h2>
+        <p class="section-desc">Toca el sobre para abrirlo</p>
+
+        <div class="envelope-stage">
+          <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Abrir carta de Navidad">
+            <div class="envelope-back"></div>
+
+            <!-- Papel de la carta (editable directamente aquí) -->
+            <article class="letter-paper">
+              <div class="letter-content">
+                <p class="letter-salutation">Mi Vivian hermosa:</p>
+                <p>
+                  En esta Navidad quiero recordarte lo especial que eres para mí. Entre tantas cosas bonitas que pueden pasar en la vida, una de las más bonitas ha sido coincidir contigo y poder compartir tantos momentos a tu lado.
+                </p>
+                <p>
+                  Gracias por cada sonrisa, cada abrazo, cada momento y cada recuerdo que hemos construido juntos. No necesito que esta Navidad sea perfecta, porque tenerte en mi vida ya hace que sea mucho más especial.
+                </p>
+                <p>
+                  Espero que sigamos creando recuerdos, cumpliendo sueños y compartiendo muchas Navidades más.
+                </p>
+                <p>
+                  Te quiero muchísimo, mi niña hermosa.
+                </p>
+                <p class="letter-signature">
+                  Con todo mi amor,<br />
+                  <span>Juanes ❤️</span>
+                </p>
+              </div>
+            </article>
+
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">❤️</div>
+          </div>
+
+          <button id="toggle-letter-btn" class="btn-secondary">Abrir carta 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. NUESTRO FUTURO
+    ========================================================== -->
+    <section id="futuro" class="section section-alt reveal">
+      <div class="container future-container">
+        <h2 class="section-title">Y que nos queden muchas Navidades más</h2>
+
+        <!-- Ilustración romántica de una pareja bajo luces de Navidad -->
+        <div class="future-illustration" aria-hidden="true">
+          <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="nightGlow" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#4c0519" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="420" height="260" rx="18" fill="#130912" />
+            <circle cx="210" cy="110" r="110" fill="url(#nightGlow)" />
+            <!-- Cadena de luces colgantes -->
+            <path d="M10,45 Q110,85 210,55 T410,45" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.7" />
+            <circle class="ill-light" cx="55" cy="59" r="4" fill="#fde047" />
+            <circle class="ill-light" cx="115" cy="69" r="4" fill="#fda4af" />
+            <circle class="ill-light" cx="175" cy="61" r="4" fill="#fef08a" />
+            <circle class="ill-light" cx="235" cy="52" r="4" fill="#fb7185" />
+            <circle class="ill-light" cx="295" cy="46" r="4" fill="#fde047" />
+            <circle class="ill-light" cx="355" cy="48" r="4" fill="#fda4af" />
+            <!-- Luna suave -->
+            <circle cx="345" cy="95" r="18" fill="#fef3c7" opacity="0.9" />
+            <circle cx="352" cy="90" r="16" fill="#130912" />
+            <!-- Nieve del suelo -->
+            <ellipse cx="210" cy="245" rx="220" ry="38" fill="#fff7ed" opacity="0.16" />
+            <!-- Silueta de la pareja -->
+            <!-- Juanes -->
+            <circle cx="192" cy="138" r="14" fill="#f8e8d8" />
+            <path d="M174,155 Q192,150 210,155 L214,228 L170,228 Z" fill="#1e293b" />
+            <!-- Vivian -->
+            <circle cx="222" cy="144" r="13" fill="#f8e8d8" />
+            <path d="M206,160 Q222,155 238,160 L244,228 L202,228 Z" fill="#881337" />
+            <!-- Bufanda dorada compartida -->
+            <path d="M180,156 Q207,168 234,160" fill="none" stroke="#eab308" stroke-width="5" stroke-linecap="round" />
+            <!-- Corazón entre los dos -->
+            <path class="heart-beat" d="M207,118 C207,112 199,112 199,118 C199,124 207,128 207,131 C207,128 215,124 215,118 C215,112 207,112 207,118 Z" fill="#fb7185" />
+          </svg>
+        </div>
+
+        <p class="future-text">
+          Sueño con todas las risas que aún nos faltan, los viajes por descubrir, los abrazos en las noches frías y las metas que vamos a cumplir tomados de la mano. Que esta sea solo una más de las infinitas Navidades que celebremos juntos.
+        </p>
+
+        <!-- Sorpresa final -->
+        <div class="final-surprise">
+          <button id="final-btn" class="btn-primary">Abrir mi último regalo 🎀</button>
+          <div id="final-message" class="final-message" aria-live="polite">
+            Mi mejor regalo de Navidad eres tú, Vivian. ❤️
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Hecho con todo mi amor para Vivian &middot; Navidad de Juanes ❤️</p>
+    </footer>
+  </main>
+
+  <!-- Modal / Lightbox para ver fotografías ampliadas -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de fotografía">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Cerrar">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-date" class="lightbox-date"></p>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
